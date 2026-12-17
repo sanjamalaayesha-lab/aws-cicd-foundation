@@ -7,7 +7,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
-// Serve frontend from public folder
+// Serve frontend
 app.use(express.static(path.join(__dirname, "public")));
 
 // Employee data
@@ -45,7 +45,12 @@ app.get("/api/employees", (req, res) => {
     res.json(employees);
 });
 
-// Start server
-app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-});
+// Start server only when running directly
+if (require.main === module) {
+    app.listen(PORT, "0.0.0.0", () => {
+        console.log(`Server running at http://localhost:${PORT}`);
+    });
+}
+
+// Export for automated tests
+module.exports = app;

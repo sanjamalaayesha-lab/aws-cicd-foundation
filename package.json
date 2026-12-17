@@ -6,7 +6,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "echo \"No tests configured yet\""
+    "test": "node --test"
   },
   "keywords": [
     "aws",
@@ -20,5 +20,8 @@
   "type": "commonjs",
   "dependencies": {
     "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
   }
 }
